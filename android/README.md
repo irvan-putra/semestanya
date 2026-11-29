@@ -1,6 +1,6 @@
 # irvan app
 
-The interactive world map from https://vanipy.com/irvan/ as an offline
+The interactive world map from https://vanipy.com/semestanya/ as an offline
 Android app screen: pinch to zoom, drag to pan, tap a place for its card.
 No permissions, no network - the whole map is bundled in the app. Links in a
 card open in the browser app, never inside the map.
