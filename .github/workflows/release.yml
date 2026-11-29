@@ -61,7 +61,7 @@ jobs:
           if "$BT/apksigner" verify --print-certs "$APK" | grep -q 'DEBUG'; then exit 1; fi
           if "$BT/aapt" dump permissions "$APK" | grep -q 'uses-permission'; then exit 1; fi
           cp "$APK" "irvan-v${VER}.apk"
-          sha256sum "irvan-v${VER}.apk" | tee "irvan-v${VER}.apk.sha256"
+          sha256sum "irvan-v${VER}.apk"   # logged only; no sidecar asset, GitHub's asset digest is the checksum
       - name: Publish pre-release
         env:
           GH_TOKEN: ${{ github.token }}
@@ -70,7 +70,7 @@ jobs:
           cat > notes.md <<NOTES
           irvan ${VER}: the interactive world map from https://vanipy.com/semestanya/ as an offline app screen - pinch to zoom, drag to pan, tap a place for its card. Map bundled in the app; no network, no permissions; card links open in the browser app. Signed with the irvan key (certificate SHA-256 ${EXPECTED_CERT_SHA256}).
 
-          SHA-256 of the APK is in the attached .sha256 file.
+          GitHub shows the APK's SHA-256 on the release asset.
           NOTES
-          gh release create "v${VER}" "irvan-v${VER}.apk" "irvan-v${VER}.apk.sha256" \
+          gh release create "v${VER}" "irvan-v${VER}.apk" \
             --title "irvan ${VER}" --notes-file notes.md --prerelease --target "${GITHUB_SHA}"
