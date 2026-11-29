@@ -68,7 +68,7 @@ jobs:
         run: |
           VER="${{ steps.v.outputs.version }}"
           cat > notes.md <<NOTES
-          irvan ${VER}: the interactive world map from https://vanipy.com/irvan/ as an offline app screen - pinch to zoom, drag to pan, tap a place for its card. Map bundled in the app; no network, no permissions; card links open in the browser app. Signed with the irvan key (certificate SHA-256 ${EXPECTED_CERT_SHA256}).
+          irvan ${VER}: the interactive world map from https://vanipy.com/semestanya/ as an offline app screen - pinch to zoom, drag to pan, tap a place for its card. Map bundled in the app; no network, no permissions; card links open in the browser app. Signed with the irvan key (certificate SHA-256 ${EXPECTED_CERT_SHA256}).
 
           SHA-256 of the APK is in the attached .sha256 file.
           NOTES
