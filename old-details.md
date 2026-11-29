@@ -28,7 +28,7 @@ public profiles, his own words on them. Nothing private.
   card. Item labels fade in as you zoom, like a real map.
 - Deep links: `#place=apps` opens a card, `?z=2&cx=600&cy=400` frames a view.
 
-Website: https://vanipy.com/irvan/ (GitHub Pages from this repo's main branch).
+Website: https://vanipy.com/semestanya/ (GitHub Pages from this repo's main branch).
 
 Android app: see `android/` - the same map bundled offline as
 `com.vanipy.irvan`, no permissions.
