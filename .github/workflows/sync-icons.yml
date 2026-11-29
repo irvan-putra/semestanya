@@ -1,0 +1,41 @@
+name: sync map icons from releases
+# Manual. Run after an app release:
+#   gh workflow run sync-icons.yml -R irvan-putra/semestanya -f apply=true
+# Default is a dry run. Writes only to this repo with the built-in token (no
+# other repo, no extra secret).
+on:
+  workflow_dispatch:
+    inputs:
+      apply: { description: "write and push (false = dry run)", type: boolean, default: false }
+      only: { description: "optional comma-separated app names", type: string, default: "" }
+permissions:
+  contents: write
+  actions: write
+concurrency: sync-icons
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - run: pip install pillow==12.3.0
+      - name: sync
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+          APPLY: ${{ inputs.apply }}
+          ONLY: ${{ inputs.only }}
+        run: |
+          args=""
+          [ "$APPLY" = "true" ] && args="--apply"
+          python3 tools/sync_icons.py $args --only "$ONLY"
+      - name: commit and push
+        if: ${{ inputs.apply }}
+        run: |
+          if [ -n "$(git status --porcelain)" ]; then
+            git config user.name irvan-putra
+            git config user.email irvan.putra@gmail.com
+            git add -A
+            git commit -m "Map: sync app icons from latest releases"
+            git push
+          fi
