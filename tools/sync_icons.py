@@ -33,6 +33,8 @@ def fetch(url):
 def launcher_icon(repo, tag, hint=None):
     """res/drawable/ic_launcher.png at a tag, wherever the module is."""
     tree = api("repos/%s/%s/git/trees/%s?recursive=1" % (OWNER, repo, tag))["tree"]
+    if any(t["path"].startswith("native/") for t in tree):  # native recode: ignore the legacy android/ tree
+        tree = [t for t in tree if t["path"].startswith("native/")]
     paths = [t["path"] for t in tree if t["path"].endswith("src/main/res/drawable/ic_launcher.png")]
     if not paths:  # older apps: densities ladder, take the largest
         for d in ("xxxhdpi", "xxhdpi", "xhdpi", "hdpi", "mdpi"):
