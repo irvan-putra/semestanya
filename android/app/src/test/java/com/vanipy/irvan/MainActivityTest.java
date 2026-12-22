@@ -26,10 +26,17 @@ public class MainActivityTest {
     return Robolectric.buildActivity(MainActivity.class).setup().get();
   }
 
+  /** The map view itself: setContentView puts it inside the content frame, not at its id. */
+  private static android.webkit.WebView web(MainActivity a) {
+    android.view.ViewGroup content =
+        (android.view.ViewGroup) a.findViewById(android.R.id.content);
+    return (android.webkit.WebView) content.getChildAt(0);
+  }
+
   @Test
   public void theMapIsShownFitToScreenWithPinchZoom() {
     MainActivity a = activity();
-    WebSettings s = ((android.webkit.WebView) a.findViewById(android.R.id.content)).getSettings();
+    WebSettings s = web(a).getSettings();
 
     assertTrue("the map is script-driven", s.getJavaScriptEnabled());
     assertTrue("and zooms", s.supportZoom());
@@ -41,7 +48,7 @@ public class MainActivityTest {
   @Test
   public void theBundledMapIsWhatLoads() {
     MainActivity a = activity();
-    android.webkit.WebView web = (android.webkit.WebView) a.findViewById(android.R.id.content);
+    android.webkit.WebView web = web(a);
 
     assertEquals("file:///android_asset/map.html", Shadows.shadowOf(web).getLastLoadedUrl());
   }
@@ -49,7 +56,7 @@ public class MainActivityTest {
   @Test
   public void aLinkInACardOpensInTheBrowserNotInTheMap() {
     MainActivity a = activity();
-    android.webkit.WebView web = (android.webkit.WebView) a.findViewById(android.R.id.content);
+    android.webkit.WebView web = web(a);
 
     boolean handled =
         Shadows.shadowOf(web)
@@ -66,7 +73,7 @@ public class MainActivityTest {
   @Test
   public void theBundledMapItselfStaysInside() {
     MainActivity a = activity();
-    android.webkit.WebView web = (android.webkit.WebView) a.findViewById(android.R.id.content);
+    android.webkit.WebView web = web(a);
 
     boolean handled =
         Shadows.shadowOf(web)
@@ -79,7 +86,7 @@ public class MainActivityTest {
   @Test
   public void backWalksTheMapBeforeItLeavesTheApp() {
     MainActivity a = activity();
-    android.webkit.WebView web = (android.webkit.WebView) a.findViewById(android.R.id.content);
+    android.webkit.WebView web = web(a);
     Shadows.shadowOf(web).setCanGoBack(true);
 
     a.onBackPressed();
