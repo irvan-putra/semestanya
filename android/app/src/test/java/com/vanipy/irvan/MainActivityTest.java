@@ -34,7 +34,7 @@ public class MainActivityTest {
     assertTrue("the map is script-driven", s.getJavaScriptEnabled());
     assertTrue("and zooms", s.supportZoom());
     assertTrue("with pinch, not buttons", s.getBuiltInZoomControls());
-    assertFalse("no on-screen zoom buttons", s.displayZoomControls());
+    assertFalse("no on-screen zoom buttons", s.getDisplayZoomControls());
     assertTrue("starting fit to the screen", s.getLoadWithOverviewMode());
   }
 
