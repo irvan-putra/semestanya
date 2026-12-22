@@ -1,22 +1,22 @@
 {
  "totals": {
-  "instructions": 91,
-  "branches": 5,
-  "functions": 5,
-  "lines": 24
+  "instructions": 97,
+  "branches": 4,
+  "functions": 7,
+  "lines": 26
  },
  "files": {
   "instructions": {
-   "com/vanipy/irvan/MainActivity.java": 91
+   "com/vanipy/irvan/MainActivity.java": 97
   },
   "branches": {
-   "com/vanipy/irvan/MainActivity.java": 5
+   "com/vanipy/irvan/MainActivity.java": 4
   },
   "functions": {
-   "com/vanipy/irvan/MainActivity.java": 5
+   "com/vanipy/irvan/MainActivity.java": 7
   },
   "lines": {
-   "com/vanipy/irvan/MainActivity.java": 24
+   "com/vanipy/irvan/MainActivity.java": 26
   }
  }
 }
