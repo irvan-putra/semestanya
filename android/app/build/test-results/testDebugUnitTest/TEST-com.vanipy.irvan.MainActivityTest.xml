@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.vanipy.irvan.MainActivityTest" tests="7" skipped="0" failures="0" errors="0" timestamp="2026-12-22T04:40:24" hostname="modal" time="12.554">
+  <properties/>
+  <testcase name="theMapIsShownFitToScreenWithPinchZoom" classname="com.vanipy.irvan.MainActivityTest" time="11.78"/>
+  <testcase name="backWalksTheMapBeforeItLeavesTheApp" classname="com.vanipy.irvan.MainActivityTest" time="0.138"/>
+  <testcase name="theBundledMapItselfStaysInside" classname="com.vanipy.irvan.MainActivityTest" time="0.13"/>
+  <testcase name="backAtTheStartOfTheMapLeavesTheApp" classname="com.vanipy.irvan.MainActivityTest" time="0.143"/>
+  <testcase name="theBundledMapIsWhatLoads" classname="com.vanipy.irvan.MainActivityTest" time="0.117"/>
+  <testcase name="aLinkInACardOpensInTheBrowserNotInTheMap" classname="com.vanipy.irvan.MainActivityTest" time="0.129"/>
+  <testcase name="aPhoneWithNoBrowserLeavesTheMapWhereItIs" classname="com.vanipy.irvan.MainActivityTest" time="0.114"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

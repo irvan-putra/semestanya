@@ -1,0 +1,45 @@
+1<?xml version="1.0" encoding="utf-8"?>
+2<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+3    package="com.vanipy.irvan"
+4    android:versionCode="1"
+5    android:versionName="0.1.0" >
+6
+7    <uses-sdk
+8        android:minSdkVersion="26"
+9        android:targetSdkVersion="34" />
+10    <!--
+11     No permissions on purpose: the map is bundled in the app, no internet,
+12         no contacts, no storage.
+13    -->
+14    <application
+14-->/workspace/w/semestanya/android/app/src/main/AndroidManifest.xml:5:5-18:19
+15        android:allowBackup="false"
+15-->/workspace/w/semestanya/android/app/src/main/AndroidManifest.xml:6:9-36
+16        android:debuggable="true"
+17        android:extractNativeLibs="false"
+18        android:icon="@mipmap/ic_launcher"
+18-->/workspace/w/semestanya/android/app/src/main/AndroidManifest.xml:7:9-43
+19        android:label="irvan"
+19-->/workspace/w/semestanya/android/app/src/main/AndroidManifest.xml:8:9-30
+20        android:theme="@android:style/Theme.Material.Light.NoActionBar" >
+20-->/workspace/w/semestanya/android/app/src/main/AndroidManifest.xml:9:9-72
+21        <activity
+21-->/workspace/w/semestanya/android/app/src/main/AndroidManifest.xml:10:9-17:20
+22            android:name="com.vanipy.irvan.MainActivity"
+22-->/workspace/w/semestanya/android/app/src/main/AndroidManifest.xml:11:13-41
+23            android:exported="true" >
+23-->/workspace/w/semestanya/android/app/src/main/AndroidManifest.xml:12:13-36
+24            <intent-filter>
+24-->/workspace/w/semestanya/android/app/src/main/AndroidManifest.xml:13:13-16:29
+25                <action android:name="android.intent.action.MAIN" />
+25-->/workspace/w/semestanya/android/app/src/main/AndroidManifest.xml:14:17-69
+25-->/workspace/w/semestanya/android/app/src/main/AndroidManifest.xml:14:25-66
+26
+27                <category android:name="android.intent.category.LAUNCHER" />
+27-->/workspace/w/semestanya/android/app/src/main/AndroidManifest.xml:15:17-77
+27-->/workspace/w/semestanya/android/app/src/main/AndroidManifest.xml:15:27-74
+28            </intent-filter>
+29        </activity>
+30    </application>
+31
+32</manifest>

@@ -18,6 +18,13 @@ import android.webkit.WebViewClient;
 public class MainActivity extends Activity {
     private WebView web;
 
+    /**
+     * Test seam: how a link leaves the map. The app starts the browser; a JVM test can make that
+     * fail, which is the case the catch exists for.
+     */
+    interface Launcher { void open(Activity from, Intent intent); }
+    static Launcher openExternal = (from, intent) -> from.startActivity(intent);
+
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
@@ -37,7 +44,7 @@ public class MainActivity extends Activity {
                     return false; // the bundled map itself
                 }
                 try {
-                    startActivity(new Intent(Intent.ACTION_VIEW, uri));
+                    openExternal.open(MainActivity.this, new Intent(Intent.ACTION_VIEW, uri));
                 } catch (Exception ignored) {
                     // no browser installed: the link simply does nothing
                 }
@@ -50,7 +57,8 @@ public class MainActivity extends Activity {
 
     @Override
     public void onBackPressed() {
-        if (web != null && web.canGoBack()) {
+        // onCreate assigns the WebView before Back can be pressed, so there is no null state here.
+        if (web.canGoBack()) {
             web.goBack();
         } else {
             super.onBackPressed();

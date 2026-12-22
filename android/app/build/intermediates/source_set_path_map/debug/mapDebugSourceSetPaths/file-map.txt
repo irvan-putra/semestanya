@@ -1,0 +1,7 @@
+com.vanipy.irvan.app-pngs-0 /workspace/w/semestanya/android/app/build/generated/res/pngs/debug
+com.vanipy.irvan.app-resValues-1 /workspace/w/semestanya/android/app/build/generated/res/resValues/debug
+com.vanipy.irvan.app-packageDebugResources-2 /workspace/w/semestanya/android/app/build/intermediates/incremental/debug/packageDebugResources/merged.dir
+com.vanipy.irvan.app-packageDebugResources-3 /workspace/w/semestanya/android/app/build/intermediates/incremental/debug/packageDebugResources/stripped.dir
+com.vanipy.irvan.app-debug-4 /workspace/w/semestanya/android/app/build/intermediates/merged_res/debug/mergeDebugResources
+com.vanipy.irvan.app-debug-5 /workspace/w/semestanya/android/app/src/debug/res
+com.vanipy.irvan.app-main-6 /workspace/w/semestanya/android/app/src/main/res
