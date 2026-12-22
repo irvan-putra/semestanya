@@ -3,6 +3,7 @@ package com.vanipy.irvan;
 import static org.junit.Assert.assertEquals;
 import static org.junit.Assert.assertFalse;
 import static org.junit.Assert.assertNotNull;
+import static org.junit.Assert.assertNull;
 import static org.junit.Assert.assertTrue;
 
 import android.content.Intent;
@@ -137,4 +138,21 @@ public class MainActivityTest {
       }
     };
   }
+
+    @Test
+    public void aPhoneWithNoBrowserLeavesTheMapWhereItIs() {
+        MainActivity activity = Robolectric.buildActivity(MainActivity.class).setup().get();
+        android.webkit.WebView web = web(activity);
+        MainActivity.Launcher shipped = MainActivity.openExternal;
+        MainActivity.openExternal = (from, intent) -> { throw new IllegalStateException("no browser"); };
+        try {
+            boolean handled = web.getWebViewClient()
+                .shouldOverrideUrlLoading(web, request("https://example.org/place"));
+
+            assertTrue("the map still does not navigate away", handled);
+            assertNull("and nothing was started", org.robolectric.Shadows.shadowOf(activity).getNextStartedActivity());
+        } finally {
+            MainActivity.openExternal = shipped;
+        }
+    }
 }

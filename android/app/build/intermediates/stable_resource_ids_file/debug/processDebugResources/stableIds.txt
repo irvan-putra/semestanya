@@ -1,0 +1,2 @@
+com.vanipy.irvan:string/app_name = 0x7f020000
+com.vanipy.irvan:mipmap/ic_launcher = 0x7f010000

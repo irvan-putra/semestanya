@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.vanipy.irvan.MapAssetTest" tests="2" skipped="0" failures="0" errors="0" timestamp="2026-12-22T04:40:36" hostname="modal" time="0.211">
+  <properties/>
+  <testcase name="activityShowsBundledMapWithPinchZoom" classname="com.vanipy.irvan.MapAssetTest" time="0.122"/>
+  <testcase name="mapAssetIsTheWorldMap" classname="com.vanipy.irvan.MapAssetTest" time="0.089"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>
