@@ -77,7 +77,7 @@ tasks.withType<Test>().configureEach {
     }
 }
 
-jacoco { toolVersion = "0.8.12" }
+jacoco { toolVersion = "0.8.16" }
 
 // The measured classes are the ones the build actually writes, read from the jar rather than a
 // guessed intermediate path. R and BuildConfig are generated from the manifest and resources, not
