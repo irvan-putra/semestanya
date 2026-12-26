@@ -34,4 +34,10 @@ AGPL-3.0. See LICENSE.
 
 ---
 
+## Roadmap
+
+One line per open item, and the line points at the issue that carries it.
+
+- [#1 Coverage gate at 100%, no exclusions: JVM unit tests, the ratchet, and the emulator smoke in the check list](https://github.com/irvan-putra/semestanya/issues/1)
+
 Built with AI assistance (Instinct and others). Not everything has been reviewed by Irvan.
