@@ -14,7 +14,7 @@ on:
   workflow_dispatch:
 
 concurrency:
-  group: semestanya-coverage-${{ github.ref }}
+  group: ${{ github.workflow }}-${{ github.sha }}
   cancel-in-progress: false
 
 jobs:
