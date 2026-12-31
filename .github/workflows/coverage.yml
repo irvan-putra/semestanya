@@ -54,7 +54,9 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: unit-test-results
-          path: app/build/test-results/testDebugUnitTest/*.xml
+          # From the workspace root: an upload step ignores working-directory, which is why the
+          # Gradle steps above can say android and this one has to say it too (1 January 2027).
+          path: android/app/build/test-results/testDebugUnitTest/*.xml
           if-no-files-found: error
           retention-days: 7
       - name: The JaCoCo report, whatever the tests did
